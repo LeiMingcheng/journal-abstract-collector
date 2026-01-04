@@ -1,0 +1,38 @@
+# 环境配置（含敏感信息）
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Claude Code
+.claude/
+
+# 临时文件
+*.tmp
+tmp/
+nohup.out
+.ipynb_checkpoints/
+
+# 注意：以下文件保留上传作为示例数据
+# data/aiaa_papers.db
+# data/export/aiaa/
+# logs/

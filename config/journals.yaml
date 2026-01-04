@@ -1,0 +1,107 @@
+# Journal Abstract Collector - 期刊配置文件
+#
+# 每个期刊配置包含：
+# - name: 期刊/出版商全称
+# - short_name: 简称（用于文件命名和日志）
+# - description: 描述信息
+# - crossref: Crossref API 过滤器配置
+#   - member_id: Crossref 成员ID（推荐，最可靠）
+#   - issn: ISSN 列表（备选）
+#   - type: 文献类型，默认 journal-article
+# - date_ranges: 分批采集的日期范围（解决大量数据时 cursor 超时问题）
+
+journals:
+  # AIAA - 美国航空航天学会（示例配置）
+  aiaa:
+    name: "American Institute of Aeronautics and Astronautics"
+    short_name: "AIAA"
+    description: "航空航天领域顶级期刊出版商，包含 AIAA Journal、Journal of Spacecraft and Rockets 等期刊"
+    crossref:
+      member_id: 1387
+      type: "journal-article"
+    date_ranges:
+      - ["1960-01-01", "1969-12-31"]
+      - ["1970-01-01", "1979-12-31"]
+      - ["1980-01-01", "1989-12-31"]
+      - ["1990-01-01", "1999-12-31"]
+      - ["2000-01-01", "2009-12-31"]
+      - ["2010-01-01", "2014-12-31"]
+      - ["2015-01-01", "2019-12-31"]
+      - ["2020-01-01", "2025-12-31"]
+
+  # Nature Publishing Group（示例）
+  nature:
+    name: "Nature Publishing Group"
+    short_name: "Nature"
+    description: "Nature 系列期刊"
+    crossref:
+      member_id: 339
+      type: "journal-article"
+    date_ranges:
+      - ["2020-01-01", "2025-12-31"]
+
+  # IEEE（示例）
+  ieee:
+    name: "Institute of Electrical and Electronics Engineers"
+    short_name: "IEEE"
+    description: "电气电子工程师学会"
+    crossref:
+      member_id: 263
+      type: "journal-article"
+    date_ranges:
+      - ["2020-01-01", "2025-12-31"]
+
+  # Elsevier（示例）
+  elsevier:
+    name: "Elsevier"
+    short_name: "Elsevier"
+    description: "全球最大学术出版商之一"
+    crossref:
+      member_id: 78
+      type: "journal-article"
+    date_ranges:
+      - ["2020-01-01", "2025-12-31"]
+
+  # Springer（示例）
+  springer:
+    name: "Springer Nature"
+    short_name: "Springer"
+    description: "Springer 系列期刊"
+    crossref:
+      member_id: 297
+      type: "journal-article"
+    date_ranges:
+      - ["2020-01-01", "2025-12-31"]
+
+  # ============================================================
+  # 以下为使用 ISSN 过滤的示例（精确到单个期刊）
+  # ============================================================
+
+  # Journal of Fluid Mechanics（使用 ISSN 示例）
+  jfm:
+    name: "Journal of Fluid Mechanics"
+    short_name: "JFM"
+    description: "流体力学顶级期刊，Cambridge University Press 出版"
+    crossref:
+      issn:
+        - "0022-1120"    # Print ISSN
+        - "1469-7645"    # Online ISSN
+      type: "journal-article"
+    date_ranges:
+      - ["2020-01-01", "2025-12-31"]
+
+  # Physics of Fluids（使用 ISSN 示例）
+  pof:
+    name: "Physics of Fluids"
+    short_name: "POF"
+    description: "流体物理学期刊，AIP Publishing 出版"
+    crossref:
+      issn:
+        - "1070-6631"    # Print ISSN
+        - "1089-7666"    # Online ISSN
+      type: "journal-article"
+    date_ranges:
+      - ["2020-01-01", "2025-12-31"]
+
+# 默认期刊（不指定 --journal 参数时使用）
+default_journal: aiaa
